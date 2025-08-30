@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Cripto</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        .card { display: inline-block; padding: 20px; border: 1px solid #ccc; border-radius: 10px; margin: 10px; width: 180px; }
+        .positivo { color: green; }
+        .negativo { color: red; }
+    </style>
+</head>
+<body>
+    <h1>💰 Dashboard de Criptomoedas</h1>
+
+    {% for moeda in moedas %}
+    <div class="card">
+        <h2>{{ moeda.nome }}</h2>
+        <p><strong>Preço:</strong> ${{ moeda.preco }}</p>
+        <p>
+            <strong>Variação 24h:</strong>
+            <span class="{{ 'positivo' if moeda.variacao >= 0 else 'negativo' }}">
+                {{ "%.2f" % moeda.variacao }}%
+            </span>
+        </p>
+    </div>
+    {% endfor %}
+
+</body>
+</html>
